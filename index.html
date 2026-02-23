@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Valery | Твой репетитор</title>
+    <!-- Подключаем шрифты Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #6C63FF; /* Яркий фиолетовый */
+            --secondary: #FF6584; /* Сочный коралловый */
+            --accent: #FFD93D; /* Желтый */
+            --dark: #2D2D44;
+            --light: #F9F9F9;
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Декоративные пятна на фоне */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: var(--primary); border-radius: 50%; }
+        .blob-2 { bottom: 10%; right: -10%; width: 400px; height: 400px; background: var(--secondary); border-radius: 50%; }
+        .blob-3 { top: 40%; left: 30%; width: 300px; height: 300px; background: var(--accent); border-radius: 50%; }
+
+        /* Навигация */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            margin-left: 30px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            box-shadow: 0 10px 20px rgba(255, 101, 132, 0.3);
+        }
+        .btn-secondary:hover {
+            box-shadow: 0 15px 25px rgba(255, 101, 132, 0.4);
+        }
+
+        /* Главный экран */
+        header {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            background: var(--glass);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            max-width: 800px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: #555;
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 10%;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark);
+        }
+
+        /* Карточки преимуществ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-bottom: 5px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Обо мне */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-img img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0px var(--accent);
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* Контакты */
+        .contact-section {
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            border-radius: 30px;
+            margin: 50px 5%;
+            padding: 60px 20px;
+        }
+
+        .contact-section h2 {
+            color: white;
+        }
+
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* Упрощение для демо */
+            .about-container { padding: 30px; }
+            .hero-content { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Фоновые элементы -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <nav>
+        <div class="logo">Valery.Eng</div>
+        <div class="nav-links">
+            <a href="#about">Обо мне</a>
+            <a href="#method">Методика</a>
+            <a href="#contact">Контакты</a>
+        </div>
+        <a href="#contact" class="btn btn-secondary">Записаться</a>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <h1>English without boring textbooks</h1>
+            <p class="hero-subtitle">Заговори уверенно уже через 3 месяца занятий. Современный подход, сериалы и реальные диалоги.</p>
+            <a href="#contact" class="btn">Попробовать бесплатно</a>
+        </div>
+    </header>
+
+    <section id="method">
+        <h2>Почему со мной интересно?</h2>
+        <div class="features-grid">
+            <div class="card">
+                <span class="card-icon">🚀</span>
+                <h3>Снятие барьера</h3>
+                <p>Никаких скучных переводов. Мы говорим с первого урока на английском, даже если ты знаешь только "Hello".</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🎬</span>
+                <h3>Netflix & Chill</h3>
+                <p>Учим сленг и живую речь по любимым сериалам и мемам. Забудь про скучные учебники 90-х.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🎯</span>
+                <h3>Результат</h3>
+                <p>Четкий план прогресса и видимость результата каждый урок.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-container">
+            <div class="about-img">
+                <!-- Заглушка для фото. В реальности замените src на ваше фото -->
+                <img src="https://sun9-72.userapi.com/s/v1/ig2/8814Aze8iLO0oSzkAGsyaqdKN0RLrAcHmpVkj71W_kJindY6g1Dm_Dk-C2I92aPqGUnAUgcaOYj8mWwKgY1ro25v.jpg?quality=95&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,2560x1707&from=bu&cs=2560x0" alt="Репетитор">
+            </div>
+            <div class="about-text">
+                <h2>Hi, I'm Valery!</h2>
+                <p>Я не просто учитель, я твой проводник в мир английского.</p>
+                <br>
+                <p>Моя цель — показать, что английский это не "Subject + Verb + Object", а инструмент для путешествий, карьеры и общения с миром.</p>
+                <br>
+                <ul style="list-style: none;">
+                    <li>✅ 7 лет опыта преподавания</li>
+                    <li>✅ Индивидуальный подбор программы</li>
+                    <li>✅ Студенты по всему миру</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Ready to start?</h2>
+        <p>Запишись на пробный 20-минутный урок-знакомство. Мы определим твой уровень и составим план.</p>
+        
+        <div class="social-links">
+            <a href="https://t.me/val_275" class="social-btn" target="_blank">TG</a>
+           <a href="https://wa.me/79132444814" class="social-btn" target="_blank">WA</a>
+            <a href="#" class="social-btn">IG</a>
+        </div>
+        <br><br>
+        <a href="mailto:valery.sch03@mail.ru" class="btn" style="background: white; color: var(--primary);">Написать на почту</a>
+    </section>
+
+    <footer>
+        <p>© 2019 Valery English Tutor. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Плавный скролл для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
